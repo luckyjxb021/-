@@ -1,0 +1,23 @@
+# 无人驾驶教材配套代码 · Python 依赖
+# 安装命令：pip install -r requirements.txt
+
+# 图像处理
+opencv-python>=4.8.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+
+# 目标检测
+ultralytics>=8.0.0
+
+# 点云处理
+open3d>=0.18.0
+
+# 评估指标
+scikit-learn>=1.3.0
+seaborn>=0.12.0
+
+# ROS2（系统级安装，非 pip）
+# sudo apt install ros-humble-desktop ros-humble-carla-ros-bridge
+
+# CARLA（单独下载，非 pip）
+# https://carla.org/

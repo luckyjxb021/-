@@ -1,0 +1,64 @@
+# 无人驾驶教学环境 · Docker Compose
+# 用法：docker-compose up [ros2|carla]
+#
+# 说明：
+#   ros2  容器：所有机器可运行（模块二~五）
+#   carla 容器：需 NVIDIA GPU（模块六），无 GPU 时自动跳过
+
+version: "3.8"
+
+services:
+  # ---- ROS2 教学容器 ----
+  ros2:
+    build:
+      context: ./ros2
+      dockerfile: Dockerfile
+    image: ros2-teaching:humble
+    container_name: ros2_teaching
+    # 挂载代码仓库（只读）
+    volumes:
+      - ../无人驾驶教材_代码仓库:/root/ros2_ws/src/course:ro
+      # 保留工作区编译缓存
+      - ros2_ws_build:/root/ros2_ws
+    # 交互式终端
+    stdin_open: true
+    tty: true
+    # 网络（默认桥接）
+    ports:
+      - "2000:2000"
+      - "2001:2001"
+    # 资源限制（避免占用过多内存）
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+  # ---- CARLA 仿真容器（需 NVIDIA GPU）----
+  carla:
+    build:
+      context: ./carla
+      dockerfile: Dockerfile
+    image: carla-teaching:0.9.15
+    container_name: carla_teaching
+    # GPU 支持（需 nvidia-docker）
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # 挂载代码仓库
+    volumes:
+      - ../无人驾驶教材_代码仓库:/root/ros2_ws/src/course:ro
+    # CARLA 端口
+    ports:
+      - "2000-2002:2000-2002"
+    stdin_open: true
+    tty: true
+    # 无 GPU 时跳过启动
+    profiles:
+      - gpu
+
+volumes:
+  ros2_ws_build:

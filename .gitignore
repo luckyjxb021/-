@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# ROS2
+install/
+build/
+log/
+
+# Docker volumes
+docker_教学环境/ros2_ws_build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.venv/
+venv/
+
+# CARLA downloaded files (if any)
+*.tar.gz
+*.tar.xz
+*.zip
+
+# Large binary models (if any)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+*.bin
+*.pcd
+*.ply
